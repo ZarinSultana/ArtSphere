@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>ArtSphere</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+
+        body{
+            background-color:#f5f5f5;
+        }
+
+        .navbar{
+            background: linear-gradient(to right,#000000,#0a1a33,#000000);
+            padding:15px 0;
+        }
+
+        .navbar-brand{
+            color:white !important;
+            font-size:32px;
+            font-weight:bold;
+        }
+
+        .nav-link{
+            color:white !important;
+            margin-left:20px;
+            font-size:18px;
+        }
+
+        .hero-title{
+            text-align:center;
+            font-size:55px;
+            font-weight:bold;
+            margin-top:40px;
+        }
+
+        .purple{
+            color:#6f42c1;
+        }
+
+        .hero-subtitle{
+            text-align:center;
+            color:gray;
+            font-size:22px;
+            margin-bottom:40px;
+        }
+
+        .upload-card{
+            border:none;
+            border-radius:15px;
+        }
+
+        .upload-title{
+            color:#6f42c1;
+            font-weight:bold;
+            font-size:32px;
+            margin-bottom:30px;
+        }
+
+        .upload-btn{
+            background-color:#6f42c1;
+            border:none;
+            padding:12px;
+            font-size:18px;
+        }
+
+        .upload-btn:hover{
+            background-color:#5a32a3;
+        }
+
+        .card{
+            border:none;
+            border-radius:15px;
+            overflow:hidden;
+            transition:0.3s;
+        }
+
+        .card:hover{
+            transform:scale(1.03);
+        }
+
+        .artist-text{
+            color:#6f42c1;
+            font-weight:bold;
+        }
+        .update-btn{
+            background-color:#d8c4ff;
+            color:#4b2e83;
+            border:none;
+            font-weight:600;
+        }
+
+        .update-btn:hover{
+            background-color:#cbb2ff;
+            color:#4b2e83;
+        }
+
+        .delete-btn{
+            background-color:#eeeeee;
+            color:#444;
+            border:none;
+            font-weight:600;
+        }
+
+        .delete-btn:hover{
+            background-color:#dddddd;
+            color:#222;
+        }
+
+        footer{
+            background: linear-gradient(to right,#000000,#0a1a33,#000000);
+            color:white;
+            text-align:center;
+            padding:25px;
+            margin-top:40px;
+            font-size:18px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg">
+
+    <div class="container">
+
+        <a class="navbar-brand" href="#">
+            ArtSphere
+        </a>
+
+        <div>
+
+            <a class="nav-link d-inline" href="/">
+                Home
+            </a>
+
+            <a class="nav-link d-inline" href="#gallery">
+                Gallery
+            </a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<div class="container">
+
+    {% block content %}
+    {% endblock %}
+
+</div>
+
+<footer>
+    © 2024 ArtSphere. All rights reserved.
+</footer>
+
+</body>
+</html>

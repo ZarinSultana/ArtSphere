@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1 class="hero-title">
+    Explore & Share
+    <span class="purple">
+        Amazing
+    </span>
+    Artwork
+</h1>
+
+<p class="hero-subtitle">
+    Upload your artwork and showcase your creativity to the world.
+</p>
+
+<div class="row" id="gallery">
+
+    <div class="col-md-4">
+
+        <div class="card shadow p-4 upload-card">
+
+            <h2 class="upload-title">
+                Upload Artwork
+            </h2>
+
+            <form method="POST" enctype="multipart/form-data">
+
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <button class="btn btn-dark w-100 upload-btn">
+                    Upload Artwork
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-8">
+
+        <div class="row">
+
+            {% for art in artworks %}
+
+            <div class="col-md-6 mb-4">
+
+                <div class="card shadow h-100">
+
+                    <img src="{{ art.image.url }}"
+                         class="card-img-top"
+                         style="height:300px; object-fit:cover;">
+
+                    <div class="card-body">
+
+                        <h3>
+                            {{ art.title }}
+                        </h3>
+
+                        <p>
+                            <span class="artist-text">
+                                Artist:
+                            </span>
+
+                            {{ art.artist }}
+                        </p>
+                        <div class="d-flex gap-2">
+
+                            <a href="{% url 'update_artwork' art.id %}"
+                              class="btn update-btn w-50">
+
+                               Update
+
+                            </a>
+
+                            <a href="{% url 'delete_artwork' art.id %}"
+                               class="btn delete-btn w-50">
+
+                                 Delete
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
